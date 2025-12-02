@@ -10,8 +10,14 @@ def find_zero(input_list):
 	value = 50
 	for each_action in input_list:
 		action = each_action.strip()
-		value += int(action[1:]) * (-1 if action[0] == "L" else 1)
-		zero_count += 1 if value%100 == 0 else 0
+
+		if action[0] == "L":
+			move = -1 * int(action[1:])%100
+		else:
+			move = 1 * int(action[1:])%100
+		value = value + move
+		if value % 100 == 0:
+			zero_count += 1
 	return zero_count
 
 if __name__ == "__main__":
